@@ -1,11 +1,14 @@
 import { Component } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
+import { AppDashboardSidebar } from "./components/dashboard-sidebar/dashboard-sidebar.component";
+import { DashboardHeaderComponent } from "./components/dashboard-header/dashboard-header.component";
+import { HlmSidebarImports } from "@spartan-ng/helm/sidebar";
 
 @Component({
     selector: 'app-dashboard',
     templateUrl: './dashboard.component.html',
     standalone: true,
-    imports: [RouterOutlet],
+    imports: [RouterOutlet, AppDashboardSidebar, DashboardHeaderComponent,HlmSidebarImports],
 })
 export class DashboardComponent {
 

@@ -6,6 +6,7 @@ import { ForgotPasswordComponent } from './auth/forgot-password/forgot-password.
 import { guestGuard } from './guards/guest.guard';
 import { authGuard } from './guards/auth.guard';
 import { DashboardComponent } from './dashboard/dashboard.component';
+import { ProjectsComponent } from './dashboard/projects/projects.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
@@ -32,10 +33,11 @@ export const routes: Routes = [
         path: 'dashboard',
         component: DashboardComponent,
         children: [
-            // {
-            //     path: 'register',
-            //     component: RegisterComponent,
-            // },
+
+            {
+                path: 'projects',
+                component: ProjectsComponent,
+            },
         ],
         canActivate: [authGuard],
     },

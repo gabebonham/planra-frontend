@@ -1,1 +1,12 @@
-<div>dashboard</div>
+<div class="dots h-full flex flex-col">
+    <app-dashboard-header class="block fixed w-full z-50"></app-dashboard-header>
+    <app-dashboard-sidebar>
+        <div hlmSidebarInset class="min-w-0">
+
+            <button hlmSidebarTrigger class="mt-16 cursor-pointer hidden lg:block">
+                <span class="sr-only">asds</span>
+            </button>
+            <router-outlet></router-outlet>
+        </div>
+    </app-dashboard-sidebar>
+</div>
