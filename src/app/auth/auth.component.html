@@ -1,0 +1,56 @@
+<div class="dots h-screen flex flex-col">
+    <app-auth-header></app-auth-header>
+
+    <div class="flex flex-1 ">
+        <div class="border-r border-r-border-subtle w-full items-center justify-center flex hidden md:flex">
+            <div class="rounded-xl gap-3 flex-col items-start  w-4/7 items-center justify-center flex">
+                <h1 class="text-2xl font-bold">Planeje seu app antes de codar</h1>
+                <p class="text-text-muted text-sm">Monte módulos, contextos e camadas de forma visual e exporte a spec.
+                </p>
+                <div class="border-border-subtle border rounded-xl bg-card w-full">
+
+                    <div class="p-4 flex flex-col gap-4 w-full">
+                        <div class="flex items-center gap-4">
+                            <span
+                                class="font-bold rounded-md px-2 py-1 text-xs bg-border-dashed text-text-muted">MÓDULO</span>
+                            <span>Auth</span>
+                        </div>
+                        <div class="flex flex-col gap-2 ">
+                            <div
+                                class="border border-border-subtle flex items-center justify-between gap-2 bg-surface-2 rounded-xl px-4 py-3">
+                                <span
+                                    class="font-bold rounded-md px-2 py-1 text-xs bg-controller-bg text-controller-fg">CONTROLLER</span>
+                                <span class="text-sm text-text-muted">POST /register</span>
+                            </div>
+                            <div class="flex items-center justify-center text-text-muted">
+                                <mat-icon>arrow_downward</mat-icon>
+                            </div>
+                            <div
+                                class="border border-border-subtle flex items-center justify-between gap-2 bg-surface-2  rounded-xl px-4 py-3">
+                                <span
+                                    class="font-bold rounded-md px-2 py-1 text-xs bg-service-bg text-service-fg">SERVICE</span>
+                                <span class="text-sm text-text-muted">AuthService</span>
+                            </div>
+                            <div class="flex items-center justify-center text-text-muted">
+                                <mat-icon>arrow_downward</mat-icon>
+                            </div>
+                            <div
+                                class="border border-border-subtle flex items-center justify-between gap-2 bg-surface-2  rounded-xl px-4 py-3">
+                                <span
+                                    class="font-bold rounded-md px-2 py-1 text-xs bg-repository-bg text-repository-fg">REPOSITORY</span>
+                                <span class="text-sm text-text-muted">UserRepository</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full flex flex-col md:block">
+            <div class="flex flex-col items-center justify-center h-1/6 md:hidden">
+                <img [src]="'/planra-logo.png'" alt="Planra" class="h-auto w-48" />
+            </div> 
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>

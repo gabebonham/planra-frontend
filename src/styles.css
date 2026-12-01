@@ -1,3 +1,115 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+@use '@angular/material' as mat;
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Light theme */
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-card: #ffffff;
+  --color-surface-2: #f1f2f5;
+  --color-surface-active: #e8ebf1;
+
+  --color-border-subtle: #e3e5ea;
+  --color-border-custom: #e0e2e8;
+  --color-border-control: #d5d8df;
+  --color-border-dashed: #c4c8d1;
+  --color-dot: #d9dce3;
+
+  --color-text-primary: #15171c;
+  --color-text-secondary: #2b2f38;
+  --color-text-tertiary: #3d4250;
+  --color-text-muted: #5f6472;
+
+  --color-primary: #2f6fe4;
+  --color-on-primary: #ffffff;
+
+  --color-controller-bg: #e3eeff;
+  --color-controller-fg: #1d5fc7;
+
+  --color-service-bg: #fdf0d8;
+  --color-service-fg: #8a5a00;
+  --color-service-accent: #a86a00;
+
+  --color-repository-bg: #dcf5e8;
+  --color-repository-fg: #0f7a4d;
+  --color-repository-accent: #1a9a65;
+
+  --color-context-bg: #ece6ff;
+  --color-context-fg: #5b3fc4;
+  --color-context-border: #c9bbf2;
+
+  --color-success-bg: #def5e6;
+  --color-success-fg: #14733f;
+  --color-danger: #c0392b;
+  --color-danger-text: #a32d20;
+}
+
+/* Dark theme */
+.dark {
+  --color-bg: #0f1012;
+  --color-surface: #121316;
+  --color-card: #17181b;
+  --color-surface-2: #1d1f23;
+  --color-surface-active: #1f2227;
+
+  --color-border-subtle: #25272c;
+  --color-border-custom: #2a2c31;
+  --color-border-control: #2f323a;
+  --color-border-dashed: #3a3d45;
+  --color-dot: #26282e;
+
+  --color-text-primary: #e8e9ec;
+  --color-text-secondary: #d6d8de;
+  --color-text-tertiary: #c3c6ce;
+  --color-text-muted: #9a9ea8;
+
+  --color-primary: #6ea8fe;
+  --color-on-primary: #0b1220;
+
+  --color-controller-bg: #16253d;
+  --color-controller-fg: #8dbbff;
+
+  --color-service-bg: #3a2a10;
+  --color-service-fg: #f6c778;
+  --color-service-accent: #f2b45a;
+
+  --color-repository-bg: #123326;
+  --color-repository-fg: #7fdcb5;
+  --color-repository-accent: #5fd0a0;
+
+  --color-context-bg: #2b2347;
+  --color-context-fg: #c9b6ff;
+  --color-context-border: #4a3f6b;
+
+  --color-success-bg: #1d2a1f;
+  --color-success-fg: #7fdc9f;
+  --color-danger: #f2a0a0;
+  --color-danger-text: #f7bcbc;
+}
+
+.dots {
+  background-color: var(--color-bg);
+  background-image: radial-gradient(var(--color-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+* {
+  font-family: 'Manrope', sans-serif;
+}
+.loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: var(--color-bg);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e0e0e0;
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
