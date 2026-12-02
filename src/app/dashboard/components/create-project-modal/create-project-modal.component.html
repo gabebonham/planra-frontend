@@ -1,0 +1,15 @@
+<hlm-dialog>
+    <button hlmDialogTrigger class="flex items-center gap-2 text-primary"><mat-icon>add</mat-icon><span>Novo
+            Projeto</span></button><hlm-dialog-content *hlmDialogPortal="let ctx" class="sm:max-w-sm">
+        <div>
+            <hlm-field>
+                <label hlmFieldLabel for="input-field-username">Nome</label>
+                <input hlmInput type="text" placeholder="Meu App" />
+            </hlm-field>
+        </div>
+        <hlm-dialog-footer>
+            <button hlmBtn variant="outline" hlmDialogClose>Cancelar</button>
+            <button hlmBtn type="submit">Criar Projeto</button>
+        </hlm-dialog-footer>
+    </hlm-dialog-content>
+</hlm-dialog>

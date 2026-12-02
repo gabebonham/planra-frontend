@@ -1,11 +1,29 @@
-<header class="!z-50 flex items-center justify-between bg-surface border-b-border-subtle border-b-1 px-4 py-2">
+<header class=" flex items-center justify-between bg-surface border-b-border-subtle border-b-1 px-4 py-2">
     <div class="flex items-center gap-2 font-bold">
         <img [src]="'/planra.png'" alt="Planra" class="h-auto w-8" />
         <h1 class="text-sm">Planra</h1>
     </div>
     <div>
-        <button class="hover:border-primary/80 focus:border-primary/80 focus:bg-primary/40 duration-200 cursor-pointer  rounded-lg bg-surface-2 px-1 border-1 border-border-subtle">
-            <mat-icon class="!text-base !pt-0.5">more_vert</mat-icon>
-        </button>
+        <div class="flex gap-6">
+
+            <hlm-popover sideOffset="5" align="end">
+                <button hlmPopoverTrigger
+                    class="cursor-pointer rounded-lg bg-surface-2 px-1 border-1 border-border-subtle">
+                    <mat-icon class="!text-base !pt-0.5">more_vert</mat-icon>
+                </button>
+                <hlm-popover-content
+                    class="dark popover-content w-54 text-text-primary bg-surface-active ring ring-white/30 border border-border-subtle outline outline-border-subtle"
+                    *hlmPopoverPortal="let ctx">
+                    <div class="p-4 flex flex-col gap-3">
+
+                        <app-create-project-modal></app-create-project-modal>
+                        <a href="/dashboard/projects"
+                            class="flex items-center gap-2"><mat-icon>folder</mat-icon><span>Projetos</span></a>
+                        <button
+                            class="flex items-center gap-2 text-danger"><mat-icon>logout</mat-icon><span>Sair</span></button>
+                    </div>
+                </hlm-popover-content>
+            </hlm-popover>
+        </div>
     </div>
 </header>
