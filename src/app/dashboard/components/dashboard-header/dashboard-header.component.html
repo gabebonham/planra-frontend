@@ -1,7 +1,7 @@
 <header class=" flex items-center justify-between bg-surface border-b-border-subtle border-b-1 px-4 py-2">
     <div class="flex items-center gap-2 font-bold">
         <img [src]="'/planra.png'" alt="Planra" class="h-auto w-8" />
-        <h1 class="text-sm">Planra</h1>
+        <h1 class="text-sm text-text-primary ">Planra</h1>
     </div>
     <div>
         <div class="flex gap-6">
@@ -9,18 +9,19 @@
             <hlm-popover sideOffset="5" align="end">
                 <button hlmPopoverTrigger
                     class="cursor-pointer rounded-lg bg-surface-2 px-1 border-1 border-border-subtle">
-                    <mat-icon class="!text-base !pt-0.5">more_vert</mat-icon>
+                    <mat-icon class="!text-base !pt-0.5 !text-text-primary">more_vert</mat-icon>
                 </button>
                 <hlm-popover-content
-                    class="dark popover-content w-54 text-text-primary bg-surface-active ring ring-white/30 border border-border-subtle outline outline-border-subtle"
+                    class=" popover-content w-54 text-text-primary bg-surface-active ring ring-white/30 border border-border-subtle outline outline-border-subtle"
                     *hlmPopoverPortal="let ctx">
-                    <div class="p-4 flex flex-col gap-3">
-
+                    <div class=" p-3 flex flex-col gap-4">
                         <app-create-project-modal></app-create-project-modal>
                         <a href="/dashboard/projects"
                             class="flex items-center gap-2"><mat-icon>folder</mat-icon><span>Projetos</span></a>
                         <button
                             class="flex items-center gap-2 text-danger"><mat-icon>logout</mat-icon><span>Sair</span></button>
+                        <button (click)="toggleTheme()"
+                            class="flex items-center gap-2 "><mat-icon>light</mat-icon><span>Mudar Tema</span></button>
                     </div>
                 </hlm-popover-content>
             </hlm-popover>

@@ -1,9 +1,9 @@
+<div >
   @if (authService.checkingAuth()) {
   <div class="loading-screen">
     <div class="spinner"></div>
   </div>
-} @else {
-  <main class="text-text-primary dark">
-    <router-outlet />
-  </main>
-}
+  } @else {
+  <router-outlet />
+  }
+</div>

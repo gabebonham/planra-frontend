@@ -1,103 +1,151 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
-@use '@angular/material' as mat;
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:is(.dark *));
 
-@theme {
-  /* Light theme */
-  --color-bg: #f6f7f9;
-  --color-surface: #ffffff;
-  --color-card: #ffffff;
-  --color-surface-2: #f1f2f5;
-  --color-surface-active: #e8ebf1;
+/* Light theme */
+:root {
+  --app-bg: #f6f7f9;
+  --app-surface: #ffffff;
+  --app-card: #ffffff;
+  --app-surface-2: #f1f2f5;
+  --app-surface-active: #e8ebf1;
 
-  --color-border-subtle: #e3e5ea;
-  --color-border-custom: #e0e2e8;
-  --color-border-control: #d5d8df;
-  --color-border-dashed: #c4c8d1;
-  --color-dot: #d9dce3;
+  --app-border-subtle: #e3e5ea;
+  --app-border-custom: #e0e2e8;
+  --app-border-control: #d5d8df;
+  --app-border-dashed: #c4c8d1;
+  --app-dot: #d9dce3;
 
-  --color-text-primary: #15171c;
-  --color-text-secondary: #2b2f38;
-  --color-text-tertiary: #3d4250;
-  --color-text-muted: #5f6472;
+  --app-text-primary: #15171c;
+  --app-text-secondary: #2b2f38;
+  --app-text-tertiary: #3d4250;
+  --app-text-muted: #5f6472;
 
-  --color-primary: #2f6fe4;
-  --color-on-primary: #ffffff;
+  --app-primary: #2f6fe4;
+  --app-on-primary: #ffffff;
 
-  --color-controller-bg: #e3eeff;
-  --color-controller-fg: #1d5fc7;
+  --app-controller-bg: #e3eeff;
+  --app-controller-fg: #1d5fc7;
 
-  --color-service-bg: #fdf0d8;
-  --color-service-fg: #8a5a00;
-  --color-service-accent: #a86a00;
+  --app-service-bg: #fdf0d8;
+  --app-service-fg: #8a5a00;
+  --app-service-accent: #a86a00;
 
-  --color-repository-bg: #dcf5e8;
-  --color-repository-fg: #0f7a4d;
-  --color-repository-accent: #1a9a65;
+  --app-repository-bg: #dcf5e8;
+  --app-repository-fg: #0f7a4d;
+  --app-repository-accent: #1a9a65;
 
-  --color-context-bg: #ece6ff;
-  --color-context-fg: #5b3fc4;
-  --color-context-border: #c9bbf2;
+  --app-context-bg: #ece6ff;
+  --app-context-fg: #5b3fc4;
+  --app-context-border: #c9bbf2;
 
-  --color-success-bg: #def5e6;
-  --color-success-fg: #14733f;
-  --color-danger: #c0392b;
-  --color-danger-text: #a32d20;
+  --app-success-bg: #def5e6;
+  --app-success-fg: #14733f;
+  --app-danger: #c0392b;
+  --app-danger-text: #a32d20;
 }
 
 /* Dark theme */
 .dark {
-  --color-bg: #0f1012;
-  --color-surface: #121316;
-  --color-card: #17181b;
-  --color-surface-2: #1d1f23;
-  --color-surface-active: #1f2227;
+  --app-bg: #0f1012;
+  --app-surface: #121316;
+  --app-card: #17181b;
+  --app-surface-2: #1d1f23;
+  --app-surface-active: #1f2227;
 
-  --color-border-subtle: #25272c;
-  --color-border-custom: #2a2c31;
-  --color-border-control: #2f323a;
-  --color-border-dashed: #3a3d45;
-  --color-dot: #26282e;
+  --app-border-subtle: #25272c;
+  --app-border-custom: #2a2c31;
+  --app-border-control: #2f323a;
+  --app-border-dashed: #3a3d45;
+  --app-dot: #26282e;
 
-  --color-text-primary: #e8e9ec;
-  --color-text-secondary: #d6d8de;
-  --color-text-tertiary: #c3c6ce;
-  --color-text-muted: #9a9ea8;
+  --app-text-primary: #e8e9ec;
+  --app-text-secondary: #d6d8de;
+  --app-text-tertiary: #c3c6ce;
+  --app-text-muted: #9a9ea8;
 
-  --color-primary: #6ea8fe;
-  --color-on-primary: #0b1220;
+  --app-primary: #6ea8fe;
+  --app-on-primary: #0b1220;
 
-  --color-controller-bg: #16253d;
-  --color-controller-fg: #8dbbff;
+  --app-controller-bg: #16253d;
+  --app-controller-fg: #8dbbff;
 
-  --color-service-bg: #3a2a10;
-  --color-service-fg: #f6c778;
-  --color-service-accent: #f2b45a;
+  --app-service-bg: #3a2a10;
+  --app-service-fg: #f6c778;
+  --app-service-accent: #f2b45a;
 
-  --color-repository-bg: #123326;
-  --color-repository-fg: #7fdcb5;
-  --color-repository-accent: #5fd0a0;
+  --app-repository-bg: #123326;
+  --app-repository-fg: #7fdcb5;
+  --app-repository-accent: #5fd0a0;
 
-  --color-context-bg: #2b2347;
-  --color-context-fg: #c9b6ff;
-  --color-context-border: #4a3f6b;
+  --app-context-bg: #2b2347;
+  --app-context-fg: #c9b6ff;
+  --app-context-border: #4a3f6b;
 
-  --color-success-bg: #1d2a1f;
-  --color-success-fg: #7fdc9f;
-  --color-danger: #f2a0a0;
-  --color-danger-text: #f7bcbc;
+  --app-success-bg: #1d2a1f;
+  --app-success-fg: #7fdc9f;
+  --app-danger: #f2a0a0;
+  --app-danger-text: #f7bcbc;
 }
+
+/* Design tokens */
+@theme inline {
+  --color-bg: var(--app-bg);
+  --color-surface: var(--app-surface);
+  --color-card: var(--app-card);
+  --color-surface-2: var(--app-surface-2);
+  --color-surface-active: var(--app-surface-active);
+
+  --color-border-subtle: var(--app-border-subtle);
+  --color-border-custom: var(--app-border-custom);
+  --color-border-control: var(--app-border-control);
+  --color-border-dashed: var(--app-border-dashed);
+  --color-dot: var(--app-dot);
+
+  --color-text-primary: var(--app-text-primary);
+  --color-text-secondary: var(--app-text-secondary);
+  --color-text-tertiary: var(--app-text-tertiary);
+  --color-text-muted: var(--app-text-muted);
+
+  --color-primary: var(--app-primary);
+  --color-on-primary: var(--app-on-primary);
+
+  --color-controller-bg: var(--app-controller-bg);
+  --color-controller-fg: var(--app-controller-fg);
+
+  --color-service-bg: var(--app-service-bg);
+  --color-service-fg: var(--app-service-fg);
+  --color-service-accent: var(--app-service-accent);
+
+  --color-repository-bg: var(--app-repository-bg);
+  --color-repository-fg: var(--app-repository-fg);
+  --color-repository-accent: var(--app-repository-accent);
+
+  --color-context-bg: var(--app-context-bg);
+  --color-context-fg: var(--app-context-fg);
+  --color-context-border: var(--app-context-border);
+
+  --color-success-bg: var(--app-success-bg);
+  --color-success-fg: var(--app-success-fg);
+  --color-danger: var(--app-danger);
+  --color-danger-text: var(--app-danger-text);
+}
+
+
+
 
 .dots {
   background-color: var(--color-bg);
   background-image: radial-gradient(var(--color-dot) 1px, transparent 1px);
   background-size: 22px 22px;
 }
+
 * {
   font-family: 'Manrope', sans-serif;
+
 }
+
 .loading-screen {
   display: flex;
   align-items: center;
@@ -114,6 +162,7 @@
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
+
 .popover-content[data-state='open'] {
   animation: popover-in 200ms ease-out;
 }

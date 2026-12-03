@@ -1,15 +1,37 @@
 <hlm-dialog>
+    @if(!regularBtn()){
     <button hlmDialogTrigger class="flex items-center gap-2 text-primary"><mat-icon>add</mat-icon><span>Novo
-            Projeto</span></button><hlm-dialog-content *hlmDialogPortal="let ctx" class="sm:max-w-sm">
-        <div>
-            <hlm-field>
-                <label hlmFieldLabel for="input-field-username">Nome</label>
-                <input hlmInput type="text" placeholder="Meu App" />
-            </hlm-field>
+            Projeto</span></button>
+    } @else {
+    <button hlmDialogTrigger class="bg-primary w-full rounded py-2 font-bold text-on-primary">Novo Projeto</button>
+    }
+    <hlm-dialog-content *hlmDialogPortal="let ctx" class="!fixed !inset-0 !translate-x-0 !translate-y-0
+           !m-0 !w-full !h-dvh !max-w-none !max-h-none
+           !rounded-none !bg-bg !text-text-primary">
+        <div class="bg-bg flex flex-col justify-between h-full">
+            <div>
+                <div class="py-4 px-2">
+                    <h1 class="text-xl font-bold">Novo Projeto</h1>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <hlm-field>
+                        <label hlmFieldLabel for="name">Nome do Projeto</label>
+                        <input hlmInput type="text" placeholder="Meu App"
+                            class="outline-transparent ring-transparent border-text-tertiary" />
+                    </hlm-field>
+                    <hlm-field>
+                        <label hlmFieldLabel for="stack">Stack</label>
+                        <input hlmInput type="text" placeholder="Stack do Projeto"
+                            class="outline-transparent ring-transparent border-text-tertiary" />
+                    </hlm-field>
+                </div>
+            </div>
+            <div class="flex items-center w-full gap-3">
+                <button hlmDialogClose
+                    class="w-1/3 border-text-tertiary rounded-lg border border-text-tertiary font-semibold py-2">Cancelar</button>
+                <button type="submit" class="w-2/3 bg-primary text-on-primary rounded-lg font-semibold py-2">Criar
+                    Projeto</button>
+            </div>
         </div>
-        <hlm-dialog-footer>
-            <button hlmBtn variant="outline" hlmDialogClose>Cancelar</button>
-            <button hlmBtn type="submit">Criar Projeto</button>
-        </hlm-dialog-footer>
     </hlm-dialog-content>
 </hlm-dialog>

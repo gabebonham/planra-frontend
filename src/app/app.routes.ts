@@ -7,9 +7,10 @@ import { guestGuard } from './guards/guest.guard';
 import { authGuard } from './guards/auth.guard';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { ProjectsComponent } from './dashboard/projects/projects.component';
+import { HomeComponent } from './dashboard/home/home.component';
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+    { path: '', redirectTo: 'dashboard/home', pathMatch: 'full' },
     {
         path: '',
         component: AuthComponent,
@@ -33,6 +34,11 @@ export const routes: Routes = [
         path: 'dashboard',
         component: DashboardComponent,
         children: [
+
+            {
+                path: 'home',
+                component: HomeComponent,
+            },
 
             {
                 path: 'projects',
